@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>One Street Café · Padova</title>
+<meta name="description" content="One Street Café — colazione, pranzo, aperitivo e catering premium a Padova. Via Prima Strada 35."/>
+<meta property="og:title" content="One Street Café · Padova"/>
+<meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=85"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"One Street Café","address":{"@type":"PostalAddress","streetAddress":"Via Prima Strada 35","addressLocality":"Padova","addressCountry":"IT"},"telephone":"+393472460655","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"312"}}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1C1410;
+  --cream:#F5EDE0;
+  --gold:#C9A96E;
+  --gold2:#E8CC8A;
+  --rust:#C4623A;
+  --r:clamp(2.8rem,7vw,6.5rem);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Inter',system-ui,sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* cursor */
+#cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid rgba(201,169,110,.3);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s cubic-bezier(.16,1,.3,1),height .3s cubic-bezier(.16,1,.3,1)}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.45}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:2rem 3rem;transition:padding .6s cubic-bezier(.16,1,.3,1),background .6s}
+nav.compact{padding:1.1rem 3rem;background:rgba(28,20,16,.88);backdrop-filter:blur(24px);border-bottom:1px solid rgba(201,169,110,.07)}
+.nav-logo{font-family:'Cormorant',serif;font-weight:300;font-size:1rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,237,224,.45);text-decoration:none;transition:color .3s;font-weight:400}
+.nav-links a:hover{color:var(--cream)}
+.nav-wa{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.35);padding:.45rem 1.1rem;border-radius:2px;text-decoration:none;transition:all .3s;font-weight:400}
+.nav-wa:hover{background:rgba(201,169,110,.1);border-color:var(--gold)}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.nav-ham span{display:block;width:22px;height:1px;background:var(--cream);transition:.3s}
+
+/* hero */
+#hero{position:relative;height:100dvh;min-height:600px;display:grid;place-items:center;overflow:hidden}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=90&auto=format&fit=crop') center/cover no-repeat;will-change:transform}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,rgba(28,20,16,.8) 0%,rgba(28,20,16,.42) 55%,rgba(28,20,16,.65) 100%)}
+.hero-leak{position:absolute;top:-20%;right:-10%;width:70%;height:90%;background:radial-gradient(ellipse at 70% 20%,rgba(201,169,110,.12) 0%,transparent 60%);pointer-events:none;z-index:2}
+.hero-leak2{position:absolute;bottom:-10%;left:-10%;width:60%;height:60%;background:radial-gradient(ellipse at 30% 80%,rgba(196,98,58,.07) 0%,transparent 55%);pointer-events:none;z-index:2}
+.hero-content{position:relative;z-index:10;text-align:center;padding:0 1.5rem;max-width:900px;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,169,110,.65);margin-bottom:2rem;opacity:0;transform:translateY(12px)}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:inline-block;width:28px;height:1px;background:rgba(201,169,110,.3)}
+.hero-title{font-family:'Cormorant',serif;font-weight:300;font-size:var(--r);line-height:.92;letter-spacing:-.01em;color:var(--cream);opacity:0;transform:translateY(30px);margin-bottom:1rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-place{font-size:.67rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,237,224,.3);margin-bottom:2.5rem;opacity:0;transform:translateY(10px)}
+.hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,2.2vw,1.55rem);font-weight:300;color:rgba(245,237,224,.55);min-height:2em;margin-bottom:2.8rem;opacity:0}
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;opacity:0;transform:translateY(15px)}
+
+/* pill CTAs — refined, compact */
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.5rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;border-radius:100px;text-decoration:none;transition:all .35s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;white-space:nowrap;font-family:'Inter',sans-serif}
+.pill::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .55s}
+.pill:hover::before{transform:translateX(100%)}
+.pill-gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 16px rgba(201,169,110,.28)}
+.pill-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 7px 24px rgba(201,169,110,.38)}
+.pill-ghost{background:transparent;color:var(--cream);border:1px solid rgba(245,237,224,.2)}
+.pill-ghost:hover{border-color:rgba(245,237,224,.45);background:rgba(245,237,224,.05);transform:translateY(-2px)}
+
+/* scroll hint */
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(245,237,224,.25);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase}
+.scroll-hint-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2.2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.6;transform:scaleY(1)}50%{opacity:.15;transform:scaleY(.35)}}
+#hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:32%;background:linear-gradient(to top,var(--ink),transparent);pointer-events:none;z-index:5}
+
+/* particles */
+.ptcl{position:absolute;border-radius:50%;pointer-events:none;animation:rise linear infinite;opacity:0;z-index:3}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}8%{opacity:.45}80%{opacity:.08}100%{transform:translateY(-100vh) scale(.2);opacity:0}}
+
+/* common section */
+section{padding:7rem 0}
+.container{max-width:1180px;margin:0 auto;padding:0 3rem}
+.sec-label{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;display:block}
+.sec-title{font-family:'Cormorant',serif;font-weight:300;font-size:clamp(1.9rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+.sec-title em{font-style:italic;color:var(--gold)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(38px)}
+.rv-l{opacity:0;transform:translateX(-38px)}
+.rv-r{opacity:0;transform:translateX(38px)}
+
+/* story */
+#storia{background:var(--ink)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.story-img-wrap{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:3/4}
+.story-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.story-img-wrap:hover img{transform:scale(1.04)}
+.story-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;width:105px;height:105px;border-radius:50%;background:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 35px rgba(201,169,110,.3)}
+.sbig{font-family:'Cormorant',serif;font-size:1.9rem;font-weight:600;color:var(--ink);line-height:1}
+.ssml{font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,20,16,.6);margin-top:.1rem}
+.story-div{width:36px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.4rem 0}
+.story-body{color:rgba(245,237,224,.5);line-height:1.85;font-size:.9rem}
+.story-body strong{color:var(--cream);font-weight:400}
+.story-stats{display:flex;gap:2.5rem;margin-top:2.5rem}
+.stat-n{font-family:'Cormorant',serif;font-size:2.1rem;font-weight:300;color:var(--gold);line-height:1}
+.stat-l{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,237,224,.3);margin-top:.2rem}
+
+/* marquee */
+.mq-wrap{overflow:hidden;border-top:1px solid rgba(201,169,110,.09);border-bottom:1px solid rgba(201,169,110,.09);padding:.85rem 0;background:rgba(201,169,110,.03)}
+.mq-track{display:flex;white-space:nowrap;animation:mq 30s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-item{display:inline-flex;align-items:center;gap:1rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(245,237,224,.3);padding:0 2rem}
+.mq-dot{width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* offers */
+#offerte{background:#161009}
+.offers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:3rem;background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.08);border-radius:3px;overflow:hidden}
+.oc{padding:2.2rem 1.8rem;background:#161009;transition:background .4s;position:relative;overflow:hidden}
+.oc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,169,110,.07) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+.oc:hover{background:#1d1408}
+.oc:hover::before{opacity:1}
+.oc.feat{background:#1d1408}
+.oc.feat::before{opacity:1}
+.oc-icon{font-size:1.3rem;margin-bottom:1.1rem;display:block}
+.oc-name{font-family:'Cormorant',serif;font-weight:400;font-size:1.25rem;color:var(--cream);margin-bottom:.6rem}
+.oc-desc{font-size:.78rem;line-height:1.7;color:rgba(245,237,224,.38)}
+.oc-tag{display:inline-block;margin-top:1.1rem;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.28);padding:.25rem .65rem;border-radius:2px}
+.oc-cta{display:inline-flex;align-items:center;gap:.35rem;margin-top:1.1rem;font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:.42rem .95rem;border-radius:2px;text-decoration:none;transition:all .25s;font-weight:400}
+.oc-cta:hover{background:var(--gold2);gap:.6rem}
+
+/* dishes */
+#piatti{background:var(--ink)}
+.dishes-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.2rem}
+.view-all{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,237,224,.3);text-decoration:none;display:flex;align-items:center;gap:.35rem;transition:color .3s}
+.view-all:hover{color:var(--gold)}
+.view-all-arrow{transition:transform .3s;display:inline-block}
+.view-all:hover .view-all-arrow{transform:translateX(4px)}
+.dishes-scroll{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.5rem;cursor:grab}
+.dishes-scroll::-webkit-scrollbar{display:none}
+.dish{flex:0 0 218px;border-radius:3px;overflow:hidden;background:#1c1309;border:1px solid rgba(201,169,110,.07);transition:border-color .4s,transform .4s cubic-bezier(.16,1,.3,1)}
+.dish:hover{border-color:rgba(201,169,110,.22);transform:translateY(-4px)}
+.dish img{width:100%;height:172px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dish:hover img{transform:scale(1.06)}
+.dish-body{padding:1rem 1.1rem}
+.dish-name{font-family:'Cormorant',serif;font-size:1rem;font-weight:400;color:var(--cream);margin-bottom:.25rem}
+.dish-sub{font-size:.7rem;color:rgba(245,237,224,.32);line-height:1.5;margin-bottom:.6rem}
+.dish-price{font-family:'Cormorant',serif;font-size:1.05rem;color:var(--gold)}
+
+/* atmosphere */
+#atmosfera{background:#161009;padding:7rem 0 0}
+.atmo-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:240px 240px;gap:1px;background:rgba(201,169,110,.07);margin-top:2.5rem}
+.ac{position:relative;overflow:hidden}
+.ac img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.ac:hover img{transform:scale(1.06)}
+.ac:nth-child(1){grid-row:1/3}
+.ac-cap{position:absolute;bottom:0;left:0;right:0;padding:.9rem 1.1rem;background:linear-gradient(to top,rgba(28,20,16,.75),transparent);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,237,224,.45);opacity:0;transform:translateY(5px);transition:all .3s}
+.ac:hover .ac-cap{opacity:1;transform:none}
+
+/* reviews */
+#recensioni{background:var(--ink)}
+.rev-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem}
+.rev-meta{display:flex;align-items:center;gap:1.5rem}
+.rev-big{font-family:'Cormorant',serif;font-size:4.5rem;font-weight:300;color:var(--gold);line-height:1}
+.rev-stars{font-size:1rem;color:var(--gold);letter-spacing:.1rem}
+.rev-sub{font-size:.65rem;color:rgba(245,237,224,.28);margin-top:.2rem;letter-spacing:.07em}
+.rev-scroll{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.5rem}
+.rev-scroll::-webkit-scrollbar{display:none}
+.rev-card{flex:0 0 288px;padding:1.7rem 1.7rem;border:1px solid rgba(201,169,110,.09);border-radius:3px;background:#1c1309;transition:border-color .3s}
+.rev-card:hover{border-color:rgba(201,169,110,.22)}
+.rev-s{font-size:.75rem;color:var(--gold);letter-spacing:.1rem;margin-bottom:.9rem}
+.rev-txt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.8;color:rgba(245,237,224,.6);margin-bottom:1.1rem}
+.rev-auth{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,237,224,.27)}
+
+/* contact */
+#contatti{background:#0f0b07;padding:8rem 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-big{font-family:'Cormorant',serif;font-weight:300;font-size:clamp(2.3rem,5vw,4rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:2.2rem}
+.contact-big em{font-style:italic;color:var(--gold)}
+.contact-info{display:flex;flex-direction:column;gap:1.3rem;margin-bottom:2.2rem}
+.contact-row{display:flex;gap:.9rem;align-items:flex-start}
+.ci-icon{font-size:.95rem;opacity:.45;flex-shrink:0;margin-top:2px}
+.ci-val{font-size:.85rem;line-height:1.65;color:rgba(245,237,224,.48)}
+.ci-val a{color:rgba(245,237,224,.48);text-decoration:none;transition:color .2s}
+.ci-val a:hover{color:var(--gold)}
+.contact-wa{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.4rem;background:var(--gold);color:var(--ink);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;text-decoration:none;font-weight:400;transition:all .3s;box-shadow:0 3px 16px rgba(201,169,110,.22);position:relative;overflow:hidden}
+.contact-wa::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .5s}
+.contact-wa:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 7px 24px rgba(201,169,110,.32)}
+.contact-wa:hover::before{transform:translateX(100%)}
+.fi{width:100%;padding:.72rem 0;background:transparent;border:none;border-bottom:1px solid rgba(245,237,224,.1);color:var(--cream);font-family:'Inter',sans-serif;font-size:.82rem;font-weight:300;outline:none;transition:border-color .3s;letter-spacing:.02em;display:block;margin-bottom:1rem;appearance:none}
+.fi::placeholder{color:rgba(245,237,224,.22)}
+.fi:focus{border-bottom-color:var(--gold)}
+.fi option{background:#1c1309;color:var(--cream)}
+.fsub{width:100%;margin-top:1.3rem;padding:.72rem;background:transparent;border:1px solid rgba(201,169,110,.25);color:var(--gold);font-family:'Inter',sans-serif;font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;cursor:none;transition:all .3s;border-radius:2px}
+.fsub:hover{background:rgba(201,169,110,.08);border-color:var(--gold)}
+
+/* footer */
+footer{border-top:1px solid rgba(201,169,110,.07);padding:1.8rem 3rem;display:flex;align-items:center;justify-content:space-between;background:#0f0b07}
+.fl{font-family:'Cormorant',serif;font-weight:300;font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,237,224,.2)}
+.fc{font-size:.6rem;letter-spacing:.12em;color:rgba(245,237,224,.15);text-transform:uppercase}
+.fig{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,237,224,.2);text-decoration:none;transition:color .3s}
+.fig:hover{color:var(--gold)}
+
+/* mobile menu */
+#mmenu{display:none;position:fixed;inset:0;z-index:800;background:rgba(15,11,7,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+#mmenu.open{display:flex}
+#mmenu a{font-family:'Cormorant',serif;font-size:2.3rem;font-weight:300;font-style:italic;color:rgba(245,237,224,.65);text-decoration:none;transition:color .3s}
+#mmenu a:hover{color:var(--gold)}
+.mclose{position:absolute;top:2rem;right:2.5rem;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:none;opacity:.35;transition:opacity .2s}
+.mclose:hover{opacity:1}
+
+/* confetti */
+.cfp{position:fixed;pointer-events:none;z-index:99990;border-radius:2px;animation:cffall 2.2s ease-in forwards}
+@keyframes cffall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
+
+/* responsive */
+@media(max-width:900px){
+  nav{padding:1.4rem 1.5rem}
+  nav.compact{padding:.95rem 1.5rem}
+  .nav-links,.nav-wa{display:none}
+  .nav-ham{display:flex}
+  .container{padding:0 1.4rem}
+  section{padding:4.5rem 0}
+  .story-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .story-img-wrap{aspect-ratio:4/3}
+  .story-badge{bottom:-1rem;right:0}
+  .offers-grid{grid-template-columns:1fr 1fr}
+  .atmo-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .ac:nth-child(1){grid-row:auto;height:220px}
+  .ac:nth-child(2),.ac:nth-child(3),.ac:nth-child(4),.ac:nth-child(5){height:180px}
+  footer{padding:1.4rem 1.5rem;flex-direction:column;gap:.7rem;text-align:center}
+  #cur,#cur2{display:none}
+  body{cursor:auto}
+  button,a{cursor:pointer}
+}
+@media(max-width:520px){
+  .offers-grid{grid-template-columns:1fr}
+  .atmo-grid{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;gap:.7rem}
+  .rev-top{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- mobile menu -->
+<div id="mmenu">
+  <button class="mclose" onclick="closeMM()">✕</button>
+  <a href="#storia" onclick="closeMM()">La storia</a>
+  <a href="#piatti" onclick="closeMM()">I piatti</a>
+  <a href="#atmosfera" onclick="closeMM()">Atmosfera</a>
+  <a href="#contatti" onclick="closeMM()">Contatti</a>
+  <a href="https://wa.me/393472460655" target="_blank" style="font-family:'Inter';font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--gold);margin-top:.8rem" onclick="closeMM()">📲 WhatsApp</a>
+</div>
+
+<!-- nav -->
+<nav id="nav">
+  <a class="nav-logo" href="#">One Street Café</a>
+  <ul class="nav-links">
+    <li><a href="#storia">Storia</a></li>
+    <li><a href="#piatti">Piatti</a></li>
+    <li><a href="#atmosfera">Atmosfera</a></li>
+    <li><a href="#recensioni">Recensioni</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <a class="nav-wa" href="https://wa.me/393472460655" target="_blank" onclick="boom()">Prenota</a>
+  <button class="nav-ham" onclick="document.getElementById('mmenu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- hero -->
+<section id="hero">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="hero-leak"></div>
+  <div class="hero-leak2"></div>
+  <div id="ptcls"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="he">Padova · Via Prima Strada 35</div>
+    <h1 class="hero-title" id="ht">One Street<br><em>Café</em></h1>
+    <p class="hero-place" id="hp">Dal 2020 · 4,8 ★ su Google · 312 recensioni</p>
+    <p class="hero-tag" id="htag"></p>
+    <div class="hero-ctas" id="hc">
+      <a href="https://wa.me/393472460655?text=Ciao!%20Vorrei%20prenotare" target="_blank" class="pill pill-gold" onclick="boom()">📲 &nbsp;WhatsApp · 347 246 0655</a>
+      <a href="https://www.google.com/maps/place/One+Street+Cafe" target="_blank" class="pill pill-ghost">🗺 &nbsp;Trovaci</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>scorri</span><div class="scroll-hint-line"></div></div>
+</section>
+
+<!-- marquee -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="mq-item"><span class="mq-dot"></span>Colazione artigianale</span>
+    <span class="mq-item"><span class="mq-dot"></span>Pranzo fresco ogni giorno</span>
+    <span class="mq-item"><span class="mq-dot"></span>Aperitivi eleganti</span>
+    <span class="mq-item"><span class="mq-dot"></span>Catering premium</span>
+    <span class="mq-item"><span class="mq-dot"></span>4,8 stelle su Google</span>
+    <span class="mq-item"><span class="mq-dot"></span>Ingredienti locali · Padova</span>
+    <span class="mq-item"><span class="mq-dot"></span>Colazione artigianale</span>
+    <span class="mq-item"><span class="mq-dot"></span>Pranzo fresco ogni giorno</span>
+    <span class="mq-item"><span class="mq-dot"></span>Aperitivi eleganti</span>
+    <span class="mq-item"><span class="mq-dot"></span>Catering premium</span>
+    <span class="mq-item"><span class="mq-dot"></span>4,8 stelle su Google</span>
+    <span class="mq-item"><span class="mq-dot"></span>Ingredienti locali · Padova</span>
+  </div>
+</div>
+
+<!-- storia -->
+<section id="storia">
+  <div class="container">
+    <div class="story-grid">
+      <div class="rv-l" style="position:relative">
+        <div class="story-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=900&q=88&auto=format&fit=crop" alt="Interno One Street Café Padova" loading="lazy"/>
+        </div>
+        <div class="story-badge">
+          <span class="sbig">4,8</span>
+          <span class="ssml">Google ★</span>
+        </div>
+      </div>
+      <div class="rv-r">
+        <span class="sec-label">Dal cuore di Padova</span>
+        <h2 class="sec-title">Un posto dove<br><em>il tempo rallenta</em></h2>
+        <div class="story-div"></div>
+        <p class="story-body">One Street Café nasce da un sogno semplice: creare il posto che avremmo sempre voluto trovare. Dove la colazione <strong>profuma di cose vere</strong>, il pranzo è fresco come un mercato d'agosto e ogni aperitivo diventa il pretesto per una conversazione che non finisce mai.</p>
+        <p class="story-body" style="margin-top:.8rem">Siamo nel cuore di Padova — <strong>ingredienti selezionati</strong>, materie prime locali, una squadra che ci mette l'anima in ogni piatto. Non un bar qualsiasi: <strong>un indirizzo da custodire</strong>.</p>
+        <div class="story-stats">
+          <div><div class="stat-n">7:30</div><div class="stat-l">Apriamo</div></div>
+          <div><div class="stat-n">100%</div><div class="stat-l">Fresco</div></div>
+          <div><div class="stat-n">312</div><div class="stat-l">Recensioni</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- offerte -->
+<section id="offerte">
+  <div class="container">
+    <div class="rv"><span class="sec-label">Per ogni momento della giornata</span><h2 class="sec-title">Cosa <em>offriamo</em></h2></div>
+    <div class="offers-grid rv">
+      <div class="oc">
+        <span class="oc-icon">☕</span>
+        <div class="oc-name">Colazione</div>
+        <p class="oc-desc">Cappuccino con latte art, cornetti freschi al burro, granola, pancakes. Il mattino qui sa di vacanza.</p>
+        <span class="oc-tag">7:30 – 11:00</span>
+      </div>
+      <div class="oc">
+        <span class="oc-icon">🥗</span>
+        <div class="oc-name">Pranzo</div>
+        <p class="oc-desc">Bowl colorate, insalate di stagione, burger artigianali, pizza a lunga lievitazione.</p>
+        <span class="oc-tag">12:00 – 15:00</span>
+      </div>
+      <div class="oc">
+        <span class="oc-icon">🍹</span>
+        <div class="oc-name">Aperitivo</div>
+        <p class="oc-desc">Spritz, Negroni, cocktail analcolici e taglieri curati. Il tramonto è meglio con noi.</p>
+        <span class="oc-tag">18:00 – 21:00</span>
+      </div>
+      <div class="oc feat">
+        <span class="oc-icon">🎉</span>
+        <div class="oc-name">Catering</div>
+        <p class="oc-desc">Matrimoni, eventi aziendali, feste private. Portiamo il meglio di One Street dove vuoi tu.</p>
+        <a href="https://wa.me/393472460655?text=Vorrei%20un%20preventivo%20catering" target="_blank" class="oc-cta" onclick="boom()">Preventivo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- piatti -->
+<section id="piatti">
+  <div class="container">
+    <div class="dishes-hdr rv">
+      <div><span class="sec-label">Fatto con cura, ogni giorno</span><h2 class="sec-title">I nostri <em>piatti</em></h2></div>
+      <a href="https://wa.me/393472460655?text=Menu%20completo?" target="_blank" class="view-all">Menu completo <span class="view-all-arrow">→</span></a>
+    </div>
+    <div class="dishes-scroll rv" id="dishes">
+      <div class="dish"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=85&auto=format&fit=crop" alt="Burger"/><div class="dish-body"><div class="dish-name">Burger Artigianale</div><div class="dish-sub">Carne selezionata, salse home-made</div><div class="dish-price">€ 13,50</div></div></div>
+      <div class="dish"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=85&auto=format&fit=crop" alt="Bowl"/><div class="dish-body"><div class="dish-name">Buddha Bowl</div><div class="dish-sub">Quinoa, avocado, tahini, edamame</div><div class="dish-price">€ 11,00</div></div></div>
+      <div class="dish"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=85&auto=format&fit=crop" alt="Pizza"/><div class="dish-body"><div class="dish-name">Pizza al Taglio</div><div class="dish-sub">Impasto 48h, San Marzano, fior di latte</div><div class="dish-price">da € 4,00</div></div></div>
+      <div class="dish"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=85&auto=format&fit=crop" alt="Cappuccino"/><div class="dish-body"><div class="dish-name">Cappuccino Speciale</div><div class="dish-sub">Arabica, latte fresco, latte art</div><div class="dish-price">€ 1,80</div></div></div>
+      <div class="dish"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=85&auto=format&fit=crop" alt="Insalata"/><div class="dish-body"><div class="dish-name">Insalata di Stagione</div><div class="dish-sub">Verdure di mercato, dressing aromatici</div><div class="dish-price">€ 9,50</div></div></div>
+      <div class="dish"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=85&auto=format&fit=crop" alt="French toast"/><div class="dish-body"><div class="dish-name">French Toast</div><div class="dish-sub">Brioche, frutti di bosco, sciroppo d'acero</div><div class="dish-price">€ 8,00</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- atmosfera -->
+<section id="atmosfera">
+  <div class="container"><div class="rv"><span class="sec-label">Entra, siediti, respira</span><h2 class="sec-title">L'<em>atmosfera</em></h2></div></div>
+  <div class="atmo-grid rv">
+    <div class="ac"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=85&auto=format&fit=crop" alt="Interno"/><div class="ac-cap">Luce naturale · legno caldo</div></div>
+    <div class="ac"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=85&auto=format&fit=crop" alt="Caffè"/><div class="ac-cap">Ogni dettaglio conta</div></div>
+    <div class="ac"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=85&auto=format&fit=crop" alt="Bancone"/><div class="ac-cap">Il bancone delle meraviglie</div></div>
+    <div class="ac"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&auto=format&fit=crop" alt="Latte art"/><div class="ac-cap">Arte nel caffè</div></div>
+    <div class="ac"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=85&auto=format&fit=crop" alt="Piante"/><div class="ac-cap">Verde e calore</div></div>
+  </div>
+</section>
+
+<!-- recensioni -->
+<section id="recensioni">
+  <div class="container">
+    <div class="rev-top rv">
+      <div><span class="sec-label">Cosa dicono di noi</span><h2 class="sec-title">Recensioni</h2></div>
+      <div class="rev-meta"><div class="rev-big">4,8</div><div><div class="rev-stars">★★★★★</div><div class="rev-sub">312 recensioni Google</div></div></div>
+    </div>
+    <div class="rev-scroll rv">
+      <div class="rev-card"><div class="rev-s">★★★★★</div><p class="rev-txt">"Colazione perfetta ogni volta. Il cappuccino è il migliore di tutta Padova — il personale ti accoglie come se fossi di casa."</p><div class="rev-auth">Marco R. · 2 mesi fa</div></div>
+      <div class="rev-card"><div class="rev-s">★★★★★</div><p class="rev-txt">"Catering del nostro matrimonio da sogno. Professionali, creativi, deliziosi — tutti gli ospiti hanno chiesto il contatto."</p><div class="rev-auth">Sara & Luca · 1 mese fa</div></div>
+      <div class="rev-card"><div class="rev-s">★★★★★</div><p class="rev-txt">"Le bowl sono buonissime e abbondanti. Atmosfera calda e accogliente, perfetta anche per lavorare col laptop."</p><div class="rev-auth">Alessia T. · 3 settimane fa</div></div>
+      <div class="rev-card"><div class="rev-s">★★★★★</div><p class="rev-txt">"Aperitivo serale fantastico. Taglieri curati, cocktail ottimi e un'atmosfera che ti fa dimenticare lo stress."</p><div class="rev-auth">Giovanni M. · 5 giorni fa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- contatti -->
+<section id="contatti">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="rv-l">
+        <h2 class="contact-big">Vieni a<br><em>trovarci</em></h2>
+        <div class="contact-info">
+          <div class="contact-row"><span class="ci-icon">📍</span><div class="ci-val"><a href="https://www.google.com/maps/place/One+Street+Cafe" target="_blank">Via Prima Strada 35, Padova</a></div></div>
+          <div class="contact-row"><span class="ci-icon">📞</span><div class="ci-val"><a href="tel:+393472460655">347 246 0655</a></div></div>
+          <div class="contact-row"><span class="ci-icon">🕐</span><div class="ci-val">Lun–Ven: 7:30 – 20:00<br>Sab–Dom: 8:00 – 21:00</div></div>
+          <div class="contact-row"><span class="ci-icon">📸</span><div class="ci-val"><a href="https://www.instagram.com/one_street_cafe/" target="_blank">@one_street_cafe</a></div></div>
+        </div>
+        <a href="https://wa.me/393472460655?text=Ciao!%20Vorrei%20prenotare" target="_blank" class="contact-wa" onclick="boom()">📲 &nbsp;Scrivi su WhatsApp</a>
+      </div>
+      <div class="rv-r">
+        <span class="sec-label" style="margin-bottom:1.5rem;display:block">Prenota o richiedi Catering</span>
+        <form onsubmit="sendForm(event)">
+          <input type="text" placeholder="Nome" class="fi" required/>
+          <input type="tel" placeholder="Telefono" class="fi" required/>
+          <select class="fi"><option value="">Cosa ti serve?</option><option>Tavolo colazione / pranzo</option><option>Aperitivo</option><option>Catering evento</option><option>Info generali</option></select>
+          <input type="text" placeholder="Messaggio (opzionale)" class="fi"/>
+          <button type="submit" class="fsub">Invia via WhatsApp →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">One Street Café</span>
+  <span class="fc">© 2026 · Padova</span>
+  <a href="https://www.instagram.com/one_street_cafe/" target="_blank" class="fig">Instagram ↗</a>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* cursor */
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){cx+=(mx-cx)*.11;cy+=(my-cy)*.11;cur2.style.left=cx+'px';cur2.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.dish,.oc,.rev-card,.ac').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';cur2.style.width='58px';cur2.style.height='58px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';cur2.style.width='36px';cur2.style.height='36px'});
+});
+
+/* nav */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('compact',window.scrollY>60),{passive:true});
+
+/* hero entrance */
+const tl=gsap.timeline({delay:.1});
+tl.to('#he',{opacity:1,y:0,duration:.7,ease:'power3.out'})
+  .to('#ht',{opacity:1,y:0,duration:1,ease:'power4.out'},'-=.3')
+  .to('#hp',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.5')
+  .to('#htag',{opacity:1,duration:.4},'-=.3')
+  .to('#hc',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.2');
+
+/* typing */
+const phrases=['Colazione da sogno','Pranzo fresco & genuino','Aperitivi eleganti','Catering di livello'];
+let pi=0,ci=0,del=false;
+const te=document.getElementById('htag');
+function type(){
+  const w=phrases[pi];
+  if(!del){te.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(type,1700);return}}
+  else{te.textContent=w.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length}}
+  setTimeout(type,del?45:75);
+}
+setTimeout(type,1500);
+
+/* parallax */
+gsap.to('#heroImg',{yPercent:28,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* particles */
+const pc=document.getElementById('ptcls');
+pc.style.cssText='position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden';
+for(let i=0;i<20;i++){
+  const p=document.createElement('div'),s=Math.random()*4+1.5;
+  p.className='ptcl';
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*15}%;background:rgba(${Math.random()>.5?'201,169,110':'196,98,58'},${Math.random()*.3+.1});animation-duration:${Math.random()*9+7}s;animation-delay:${Math.random()*6}s`;
+  pc.appendChild(p);
+}
+
+/* reveals */
+gsap.utils.toArray('.rv').forEach(el=>gsap.fromTo(el,{opacity:0,y:38},{opacity:1,y:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+gsap.utils.toArray('.rv-l').forEach(el=>gsap.fromTo(el,{opacity:0,x:-38},{opacity:1,x:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+gsap.utils.toArray('.rv-r').forEach(el=>gsap.fromTo(el,{opacity:0,x:38},{opacity:1,x:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+/* drag scroll */
+const tr=document.getElementById('dishes');
+let down=false,sx,sl;
+tr.addEventListener('mousedown',e=>{down=true;tr.style.cursor='grabbing';sx=e.pageX-tr.offsetLeft;sl=tr.scrollLeft});
+['mouseleave','mouseup'].forEach(ev=>tr.addEventListener(ev,()=>{down=false;tr.style.cursor='grab'}));
+tr.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();tr.scrollLeft=sl-(e.pageX-tr.offsetLeft-sx)*1.4});
+
+/* confetti */
+function boom(){
+  const cols=['#C9A96E','#E8CC8A','#C4623A','#F5EDE0','#B8975A'];
+  for(let i=0;i<55;i++){
+    const c=document.createElement('div');c.className='cfp';
+    c.style.cssText=`left:${Math.random()*100}vw;top:-8px;width:${Math.random()*7+3}px;height:${Math.random()*7+3}px;background:${cols[0|Math.random()*cols.length]};animation-duration:${Math.random()*1.5+1.8}s;animation-delay:${Math.random()*.4}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* form */
+function sendForm(e){
+  e.preventDefault();const f=e.target;
+  const txt=encodeURIComponent(`Ciao! Sono ${f[0].value} (${f[1].value}).\nRichiesta: ${f[2].value||'–'}.\n${f[3].value||''}`);
+  window.open(`https://wa.me/393472460655?text=${txt}`,'_blank');
+  boom();
+}
+
+function closeMM(){document.getElementById('mmenu').classList.remove('open')}
+</script>
+</body>
+</html>
